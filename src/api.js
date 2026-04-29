@@ -1,15 +1,14 @@
-const BASE = "http://localhost:8081/api";
+// ✅ BASE URL (RAILWAY)
+const BASE = "https://conferencebackend-production-88a5.up.railway.app/api";
 
-// ✅ helper function (VERY IMPORTANT)
+// ✅ helper function
 const handleResponse = async (res) => {
-  const text = await res.text(); // get raw response
+  const text = await res.text();
 
-  // if error status
   if (!res.ok) {
     throw new Error(text || "Request failed");
   }
 
-  // if empty response
   return text ? JSON.parse(text) : {};
 };
 
@@ -24,7 +23,7 @@ export const registerUser = async (data) => {
   return handleResponse(res);
 };
 
-// ✅ LOGIN (FIXED)
+// ✅ LOGIN
 export const loginUser = async (data) => {
   const res = await fetch(`${BASE}/users/login`, {
     method: "POST",
